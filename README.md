@@ -10,6 +10,20 @@ Lokalna wyszukiwarka plików dla Windows (PySide6), wywoływana skrótem **F6**.
 - Okno bez ramki z zaokrąglonymi rogami, animacja wjazdu po F6, `Esc` chowa okno do tła.
 - Przycisk „Uruchamiaj przy starcie” (wpis w `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, haczyk ✓ po włączeniu).
 
+## Pobranie gotowego EXE
+
+Najnowszy `WyszukiwarkaPlikow.exe` jest w zakładce **Releases**: https://github.com/fszyszkv/docbot/releases/latest
+
+1. Pobierz `WyszukiwarkaPlikow.exe` i wrzuć go do dowolnego folderu.
+2. W tym samym folderze utwórz plik `.env` (exe czyta z niego klucz i model — nie ma ich w środku):
+
+   ```env
+   INFERWAY_API_KEY=inferway_live_...
+   INFERWAY_MODEL=qwen/qwen4-35b-a3b-uncensored
+   ```
+
+3. Uruchom exe. Bez lokalnego modelu AI korzysta z API Inferway; z modelem GGUF (ścieżka `LOCAL_MODEL_PATH` w `.env`) działa lokalnie i szybciej.
+
 ## Uruchomienie
 
 ```powershell
